@@ -1,0 +1,22 @@
+name: Publish APK
+on:
+  push:
+    paths: ['publish/request.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify, replace the release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL=$(sed -n 1p publish/request.txt); SHA=$(sed -n 2p publish/request.txt)
+          curl -fsSL "$URL" -o adssenger.apk
+          echo "$SHA  adssenger.apk" | sha1sum -c -
+          gh release delete-asset latest-apk adssenger.apk --yes || true
+          gh release upload latest-apk adssenger.apk --clobber
+          gh release edit latest-apk --notes-file publish/notes.txt
