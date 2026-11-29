@@ -5,42 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adssenger - تطبيق مراسلة مجاني | Adssenger Messenger Web</title>
 <meta name="description" content="Adssenger تطبيق مراسلة مجاني: شات، مجموعات، قنوات، ستيكرز ورسائل صوتية. سجّل دخولك من الويب بنفس حسابك وبنفس الرسائل.">
+<meta name="robots" content="index,follow">
+<meta property="og:url" content="https://adssenger.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adssenger">
 <link rel="canonical" href="https://adssenger.pages.dev/">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <meta property="og:title" content="Adssenger - Messenger">
 <meta property="og:description" content="Free messenger app with a web version synced live.">
 <meta property="og:image" content="https://adssenger.pages.dev/logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Adssenger","applicationCategory":"CommunicationApplication","operatingSystem":"Web","url":"https://adssenger.pages.dev/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://adssenger.pages.dev/#website","name":"Adssenger","alternateName":"Adssenger Messenger","url":"https://adssenger.pages.dev/","inLanguage":"ar"},{"@type":"Organization","@id":"https://adssenger.pages.dev/#org","name":"Adssenger","url":"https://adssenger.pages.dev/","logo":"https://adssenger.pages.dev/logo.png"},{"@type":"WebApplication","name":"Adssenger","applicationCategory":"CommunicationApplication","operatingSystem":"Web","url":"https://adssenger.pages.dev/","image":"https://adssenger.pages.dev/logo.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <section id="auth">
-  <img class="logo" src="logo.png" alt="Adssenger" width="84" height="84">
+  <img class="logo" src="logo.png" alt="Adssenger" width="96" height="96">
   <h1>Adssenger</h1>
-  <p class="tag">تطبيق مراسلة مجاني. نسخة الويب بنفس حسابك وبتتزامن مع التطبيق لحظياً.</p>
   <form id="loginForm">
     <input id="u" placeholder="اسم المستخدم" autocomplete="username" required>
     <input id="p" type="password" placeholder="كلمة السر" autocomplete="current-password" required>
     <div id="regFields" hidden>
       <select id="g"><option value="male">ذكر</option><option value="female">أنثى</option></select>
-      <input id="bd" type="date" aria-label="تاريخ الميلاد">
+      <input id="bd" type="date" aria-label="تاريخ الميلاد"><input id="ph" type="tel" placeholder="رقم الموبايل (اختياري)">
     </div>
     <button id="submitBtn">دخول</button>
     <div id="err" class="err"></div>
   </form>
-  <p class="small"><a href="#" id="toggleReg">مفيش حساب؟ سجّل جديد</a></p>
-  <article class="about">
-    <h2>Adssenger Messenger</h2>
-    <p>Adssenger تطبيق مراسلة مجاني: محادثات فردية ومجموعات، قنوات رسمية، حالات، ستيكرز ورسائل صوتية وصور وملفات. Adssenger is a free messenger app with a web version that stays in sync with the mobile app.</p>
-  </article>
+  <p class="switch"><a href="#" id="toggleReg">مفيش حساب؟ سجّل جديد</a></p>
+  <details class="about"><summary>عن Adssenger</summary><h2>Adssenger Messenger</h2><p>Adssenger تطبيق مراسلة مجاني: محادثات فردية ومجموعات، قنوات رسمية، حالات، ستيكرز ورسائل صوتية وصور وملفات. Adssenger is a free messenger app with a web version that stays in sync with the mobile app.</p></details>
 </section>
 <section id="app" hidden>
   <aside>
-    <header><b id="me"></b><button id="out">خروج</button></header>
-    <nav><button data-tab="chats" class="on">المحادثات</button><button data-tab="status">الحالة</button><button data-tab="channels">القنوات</button></nav>
-    <div id="searchBox"><input id="q" placeholder="ابحث عن مستخدم لبدء محادثة" autocomplete="off"></div><ul id="list"></ul>
+    <header><b id="me">Adssenger</b></header>
+    <nav><button data-tab="chats" class="on"><i>✉</i>المحادثات</button><button data-tab="people"><i>☺</i>الناس</button><button data-tab="settings"><i>⚙</i>الإعدادات</button><button data-tab="profile"><i>●</i>حسابي</button></nav>
+    <div id="tools"></div><div id="searchBox"><input id="q" placeholder="ابحث عن مستخدم لبدء محادثة" autocomplete="off"></div><ul id="list"></ul>
   </aside>
-  <main><header id="title"><button id="back">&rarr;</button><span id="ttl">اختار محادثة</span></header><div id="msgs"></div>
+  <main><header id="title"><button id="back">&rarr;</button><span id="ttl">اختار محادثة</span><button id="info" type="button" hidden>ℹ</button></header><div id="msgs"></div><div id="panel" hidden></div><div id="replyBar" hidden><span id="replyTxt"></span><button id="replyX" type="button">x</button></div>
   <form id="sendForm" hidden><label class="att">+<input id="file" type="file" hidden></label><input id="txt" placeholder="اكتب رسالة" autocomplete="off"><button>إرسال</button></form></main>
 </section>
 <script src="app.js"></script>
