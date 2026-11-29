@@ -8,9 +8,16 @@ async function api(path,opt={}){
 }
 function logout(){localStorage.removeItem('t');token=null;if(ws)ws.close();$('app').hidden=true;$('auth').hidden=false}
 $('out').onclick=logout;
+let reg=false;
+$('toggleReg').onclick=e=>{e.preventDefault();reg=!reg;$('regFields').hidden=!reg;$('submitBtn').textContent=reg?'تسجيل':'دخول';$('toggleReg').textContent=reg?'عندي حساب':'مفيش حساب؟ سجّل جديد'};
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('err').textContent='';
-  try{const j=await api('/login',{method:'POST',body:JSON.stringify({username:$('u').value,password:$('p').value})});
-  token=j.token;user=j.user;localStorage.setItem('t',token);start()}catch(x){$('err').textContent='فشل الدخول: '+x.message}};
+  try{const body={username:$('u').value,password:$('p').value};if(reg){body.gender=$('g').value;body.birthdate=$('bd').value;if(!body.birthdate)throw new Error('تاريخ الميلاد مطلوب')}
+  const j=await api(reg?'/register':'/login',{method:'POST',body:JSON.stringify(body)});
+  token=j.token;user=j.user;localStorage.setItem('t',token);if(j.recoveryCode)alert('كود الاستعادة (احفظه): '+j.recoveryCode);start()}catch(x){$('err').textContent='فشل: '+x.message}};
+let qt;$('q').oninput=()=>{clearTimeout(qt);const v=$('q').value.trim();if(!v){loadChats();return}
+  qt=setTimeout(async()=>{try{const j=await api('/users/search?q='+encodeURIComponent(v));const ul=$('list');ul.innerHTML='';
+    (Array.isArray(j)?j:j.users||[]).forEach(u=>ul.appendChild(row(u.avatar_url,u.username,'',''
+      ,async()=>{const r=await api('/chats/dm',{method:'POST',body:JSON.stringify({userId:u.id})});$('q').value='';tab='chats';await loadChats();open({id:r.id||r.chatId||(r.chat&&r.chat.id)},u.username)},u.verified)))}catch{}},300)};
 function txt(el,s){el.textContent=s;return el}
 function render(m){const d=document.createElement('div');d.className='m'+(user&&m.from_id===user.id?' me':'');d.dataset.id=m.id;
   if(m.deleted){d.textContent='تم حذف الرسالة';return d}
