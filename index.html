@@ -21,10 +21,14 @@
   <form id="loginForm">
     <input id="u" placeholder="اسم المستخدم" autocomplete="username" required>
     <input id="p" type="password" placeholder="كلمة السر" autocomplete="current-password" required>
-    <button>دخول</button>
+    <div id="regFields" hidden>
+      <select id="g"><option value="male">ذكر</option><option value="female">أنثى</option></select>
+      <input id="bd" type="date" aria-label="تاريخ الميلاد">
+    </div>
+    <button id="submitBtn">دخول</button>
     <div id="err" class="err"></div>
   </form>
-  <p class="small">مفيش حساب؟ أنشئه من التطبيق، وبعدها ادخل هنا بنفس البيانات.</p>
+  <p class="small"><a href="#" id="toggleReg">مفيش حساب؟ سجّل جديد</a></p>
   <article class="about">
     <h2>Adssenger Messenger</h2>
     <p>Adssenger تطبيق مراسلة مجاني: محادثات فردية ومجموعات، قنوات رسمية، حالات، ستيكرز ورسائل صوتية وصور وملفات. Adssenger is a free messenger app with a web version that stays in sync with the mobile app.</p>
@@ -34,7 +38,7 @@
   <aside>
     <header><b id="me"></b><button id="out">خروج</button></header>
     <nav><button data-tab="chats" class="on">المحادثات</button><button data-tab="status">الحالة</button><button data-tab="channels">القنوات</button></nav>
-    <ul id="list"></ul>
+    <div id="searchBox"><input id="q" placeholder="ابحث عن مستخدم لبدء محادثة" autocomplete="off"></div><ul id="list"></ul>
   </aside>
   <main><header id="title"><button id="back">&rarr;</button><span id="ttl">اختار محادثة</span></header><div id="msgs"></div>
   <form id="sendForm" hidden><label class="att">+<input id="file" type="file" hidden></label><input id="txt" placeholder="اكتب رسالة" autocomplete="off"><button>إرسال</button></form></main>
