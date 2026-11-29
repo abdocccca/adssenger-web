@@ -119,3 +119,18 @@ The panel never shows or sets the owner's password. The owner account is registe
 
 ## Android app download
 - Stable link, always the newest build: https://github.com/abdocccca/adssenger-web/releases/latest/download/adssenger.apk
+
+## GIF search (KLIPY proxy; the API key stays on the server)
+- GET /gifs/trending?pos=1 and GET /gifs/search?q=cat&pos=1 (auth). Response `{items:[{id, title, url, preview, w, h}], next: '2' | null, attribution:'Powered by KLIPY'}`. Use `preview` in the grid and `url` to send. Show "Powered by KLIPY" and that the app is independent of KLIPY. Do not cache or store the GIFs (KLIPY terms).
+- Errors: 503 `{code:'gif_disabled'}`, 429 `{code:'rate_limited'}` (20 per minute per user) or `{code:'gif_quota'}` (shared hourly budget used up, try later), 502 `{code:'gif_unavailable'}`.
+- To send: over WebSocket `{type:'send', chatId, kind:'gif', media_url:'<url from items>'}`. Only https://*.klipy.com or *.klipy.co URLs are accepted. The server stores it as a normal image message (`kind:'image'`, `media_name:'gif'`, absolute https `media_url`), so render it like an image and do not prefix the base URL.
+
+## Update notice and releases
+- GET /app-update (public) -> `null` or `{version, url, notes}`. The server fills it by itself: every 10 minutes it reads the release notes of the `latest-apk` release in this repo. If the first lines contain `versionCode: N` and the adssenger.apk asset is uploaded, it sets the notice (url is the stable APK link) and posts once to the official channel as the owner. The web client can compare `version` with the app build it knows.
+
+## Feedback, help assistant, owner actions
+- POST /feedback (auth) `{text (3..1000), kind: 'complaint'|'unban_request'|'verify_request'|'question'}` -> `{ok, id}`. 5 per hour per user (429 `{code:'rate_limited'}`). POST /feedback/anon `{text (3..600), username?}` -> `{ok, id}` (3 per hour per IP) for people who cannot log in.
+- POST /help/chat (token optional) `{messages:[{role:'user'|'assistant', content}]}` (last 6 used, 500 chars each, last must be 'user') -> `{reply, ai:true, proposal?, submit_kind?}`. `submit_kind` means the user wants to file that kind of request: show a "send" button that calls /feedback (or /feedback/anon when logged out). `proposal` `{action, username, reason}` is only returned for the real owner session; never run it without the owner tapping confirm. Limits: 10 per minute; 40 per day logged out, 120 per day logged in. Errors 429 `{code:'rate_limited'|'daily_limit'}`, 503 `{code:'ai_unavailable'}`. Always label this as an AI assistant, not the developer.
+- Owner only: GET /admin/feedback -> `[{id, username, kind, text, status:'new'|'handled', note, created_at, handled_at}]`; POST /admin/feedback/:id/handled `{note?, handled?:false}`; POST /admin/assistant/action `{action:'ban'|'unban'|'verify'|'unverify', username, reason?}` -> `{ok, action, username}` (audited; cannot target the owner; no delete).
+- Owner change requests (طلبات التعديل): GET /admin/change-requests -> `[{id, text, status:'new'|'done', note, created_at, done_at}]`; POST /admin/change-requests `{text (3..2000)}` -> `{ok, id}`; POST /admin/change-requests/:id/done `{note?}`; POST /admin/change-requests/:id/reopen.
+- Mirrors for the agents (private repo abdocccca/adssenger-backup): feedback.json and change-requests.json, same rows, newest first.
