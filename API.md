@@ -61,3 +61,34 @@ Server sends: `message {message}`, `sent {clientId, message}` (ack to the sender
 
 ## App screens, in navigation order
 1. Login / Register. 2. Home with bottom tabs: Chats, Status, People, Market (plus Settings). 3. Chat list (pinned first, official channel pinned). 4. Chat screen (bubbles, reply, edit, react, voice, images, stickers as `[[sticker:EMOJI]]`). 5. New chat / New group. 6. Group or channel info (members, role, mute, photo). 7. Status viewer and creator. 8. Channels list. 9. People, friends, nearby. 10. Marketplace list, listing detail, sell form, seller inbox. 11. Settings (account, privacy, chats, appearance, notifications, general), My profile, Owner panel (owner only).
+
+## Exact shapes: polls, friends, owner panel
+All calls need `Authorization: Bearer <token>` (JSON bodies, `Content-Type: application/json`). Errors are `{error:"text"}` with 400/403/404.
+
+### Polls (groups only)
+- POST /chats/:id/polls `{question (max 200), options:[2..8 strings, max 80 each]}` -> `{ok:true, pollId, messageId}`. A text message `poll:<pollId>` is posted in the chat; render it as a poll card.
+- GET /polls/:id -> `{id, chat_id, question, closed, options:[{text, votes}], mine}` (`mine` = index you voted for, or null).
+- POST /polls/:id/vote `{option: index (0-based)}` -> `{ok:true, poll:{id, chat_id, question, closed, options:[{text,votes}]}}`. Voting again replaces your vote. 403 if closed or not a member. Members also get a WebSocket event `{type:'poll', chatId, poll}`.
+
+### Friends
+- GET /friends -> `{friends:[U], incoming:[U], outgoing:[U]}` where U = `{id, username, about, avatar_url}`.
+- POST /friends/request/:userId (no body) -> `{relation}`. relation is one of `none|sent|received|friend`. If they already sent you a request, this accepts it and returns `friend`. 403 `blocked`, 400 `bad user`.
+- POST /friends/accept/:userId (no body, :userId = the sender) -> `{relation}` (`friend`).
+- DELETE /friends/:userId -> `{relation:'none'}`. Use it to unfriend, decline an incoming request or cancel a sent one.
+
+### Owner panel (only the user whose username is Abdo_Engineering; others get 403 `owner only`)
+- GET /admin/stats -> `{users, banned, online, new_24h, chats, groups, channels, messages, messages_24h, statuses, reports, registration_open}`.
+- GET /admin/users?q=text -> `[{id, username, gender, phone, about, banned, created_at, last_seen, msgs, online}]` (max 100).
+- POST /admin/users/:id/ban `{banned: true|false}` (default true) -> `{ok, banned}`. Cannot ban the owner.
+- DELETE /admin/users/:id -> `{ok:true}` (erases the account). Cannot delete the owner.
+- POST /admin/users/:id/reset-password `{newPassword (6+)}` -> `{ok:true}`.
+- GET /admin/chats, GET /admin/chats/:id/messages, DELETE /admin/chats/:id, DELETE /admin/messages/:id.
+- GET /admin/channels -> channel rows. POST /admin/channels/:id/verify `{approve: true|false}` -> `{ok, verified}`.
+- GET /admin/verify-requests -> `[{id, username, about, created_at, verify_note, verify_at}]`. POST /admin/verify/:userId `{approve: true|false}` -> `{ok, verified}`.
+- GET /admin/reports -> `[{id, reason, created_at, reported, chat_id, status, penalty, reporter_name, reported_name, ai, auto}]`. GET /admin/reports/:id (detail). POST /admin/reports/:id/penalty `{type: none|warning|mute|temp_ban|ban, hours (1..8760, default 24)}` -> penalty applied; POST /admin/reports/:id/undo; POST /admin/reports/:id/ai-review; DELETE /admin/reports/:id -> `{ok:true}`.
+- GET /admin/statuses -> `[{id, kind, text, media_url, created_at, username}]`. DELETE /admin/statuses/:id.
+- POST /admin/settings `{registration_open: boolean}` -> `{ok:true}`.
+- POST /admin/broadcast `{text (max 500)}` -> `{ok, sent_to_online}`.
+- POST /admin/update `{version (integer), url (https), notes?}` sets the update notice; public GET /app-update returns it or null.
+- GET /admin/audit (last 200 actions), GET /admin/backup-status, POST /admin/backup-now.
+The panel never shows or sets the owner's password. The owner account is registered by Abdo himself.
