@@ -100,3 +100,22 @@ The panel never shows or sets the owner's password. The owner account is registe
 - Voice message: POST the message with `kind:'voice'`, `media_url` from /upload, `media_name:'voice.m4a'` (any name). There is NO duration field on the server; the app reads the duration from the audio file when it plays it. The web client should do the same (audio element duration). Playback speed is a client-side feature only (the app offers 1x, 1.5x, 2x; on web use audio.playbackRate).
 - Private (locked) chats: client-only. The password hash and the list of private chat ids are stored on the device (the web client should use localStorage and hash with a salt). The only server call is POST /me/private-chats `{ids:[chatId,...]}` which tells the server to send a generic "رسالة جديدة" push for those chats (no sender name, no text). Private chats are hidden from the list until the user types the private password in the chat search box. Web push is not used yet, so nothing else is needed on web.
 - App lock: client-only (PIN, optional fingerprint on the phone). Not applicable on web.
+
+## Recovery codes, password reset (added in app build 39)
+- POST /register now returns `{..., codes: [8 strings of 10 digits], recoveryCode}`; `recoveryCode` equals `codes[0]`. Phone is optional. The codes are shown once; the client must tell the user to save them.
+- POST /reset-password `{username, code, newPassword, phone?}` (`recoveryCode` is accepted as an alias of `code`). If the account has a phone, `phone` must match (last 9 digits compared). Success: `{ok:true, codes:[new 8 codes]}` and all old sessions are logged out. Errors: 400 `{code:'invalid'}`, 400 `weak_password`, 429 `locked` with `retry_after_s` (15 min lock after 5 failed tries).
+- GET /me/recovery (auth) -> `{codes_left, has_phone}`. GET /me also carries `recovery_codes_left`.
+- POST /me/recovery/regenerate `{password}` (auth) -> `{codes:[...]}`; wrong password gives 401 `{code:'wrong_password'}`. Old codes stop working.
+- Web: show a "Forgot password" link on login, and a once-a-day prompt when `recovery_codes_left` is 0.
+
+## Videos
+- Video uploads (POST /upload) are streamed. Cap 50 MB per file, 150 MB total per user. The server deletes each video 7 hours after upload and does not back videos up. After that the media URL returns 404: show an "expired" tile, not an error. Other file types keep the 25 MB cap.
+
+## Message and chat additions
+- POST /messages/:id/hide-mine (auth): delete for me only. The message stays for everyone else.
+- POST /chats/:id/mute `{muted: boolean, hours?: number}`: with `hours` (1 to 8760) the mute ends automatically; without it the mute is permanent.
+- POST /chats/:id/schedule `{text, at}`: `at` is epoch milliseconds, 10 seconds to 30 days ahead, max 20 pending. Returns `{id, send_at}`. GET /scheduled -> `[{id, chat_id, text, send_at, chat_name}]`. DELETE /scheduled/:id.
+- Edit: PATCH /messages/:id (already existed).
+
+## Android app download
+- Stable link, always the newest build: https://github.com/abdocccca/adssenger-web/releases/latest/download/adssenger.apk
