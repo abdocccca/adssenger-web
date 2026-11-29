@@ -15,7 +15,7 @@
 <meta property="og:description" content="Free messenger app with a web version synced live.">
 <meta property="og:image" content="https://adssenger.pages.dev/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://adssenger.pages.dev/#website","name":"Adssenger","alternateName":"Adssenger Messenger","url":"https://adssenger.pages.dev/","inLanguage":"ar"},{"@type":"Organization","@id":"https://adssenger.pages.dev/#org","name":"Adssenger","url":"https://adssenger.pages.dev/","logo":"https://adssenger.pages.dev/logo.png"},{"@type":"WebApplication","name":"Adssenger","applicationCategory":"CommunicationApplication","operatingSystem":"Web","url":"https://adssenger.pages.dev/","image":"https://adssenger.pages.dev/logo.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0E1621"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <section id="auth">
@@ -37,11 +37,11 @@
 <section id="app" hidden>
   <aside>
     <header><b id="me">Adssenger</b></header>
-    <nav><button data-tab="chats" class="on"><i>✉</i>المحادثات</button><button data-tab="people"><i>☺</i>الناس</button><button data-tab="settings"><i>⚙</i>الإعدادات</button><button data-tab="profile"><i>●</i>حسابي</button></nav>
-    <div id="tools"></div><div id="searchBox"><input id="q" placeholder="ابحث عن مستخدم لبدء محادثة" autocomplete="off"></div><ul id="list"></ul>
+    <nav aria-label="التنقل الرئيسي"><button data-tab="chats" class="on"><i>✉</i>المحادثات</button><button data-tab="people"><i>☺</i>الناس</button><button data-tab="settings"><i>⚙</i>الإعدادات</button><button data-tab="profile"><i>●</i>حسابي</button></nav>
+    <div id="tools"></div><div id="searchBox"><input id="q" aria-label="بحث" placeholder="ابحث عن مستخدم لبدء محادثة" autocomplete="off"></div><ul id="list" role="list"></ul>
   </aside>
-  <main><header id="title"><button id="back">&rarr;</button><span id="ttl">اختار محادثة</span><button id="info" type="button" hidden>ℹ</button></header><div id="msgs"></div><div id="panel" hidden></div><div id="replyBar" hidden><span id="replyTxt"></span><button id="replyX" type="button">x</button></div>
-  <form id="sendForm" hidden><label class="att">+<input id="file" type="file" hidden></label><input id="txt" placeholder="اكتب رسالة" autocomplete="off"><button>إرسال</button></form></main>
+  <main><header id="title"><button id="back" aria-label="رجوع">&rarr;</button><div class="tt"><span id="ttl">اختار محادثة</span><small id="sub"></small></div><button id="info" type="button" aria-label="معلومات المحادثة" hidden>ℹ</button></header><div id="msgs"></div><div id="panel" hidden></div><div id="replyBar" hidden><span id="replyTxt"></span><button id="replyX" type="button" aria-label="إلغاء الرد">x</button></div>
+  <form id="sendForm" hidden><label class="att">+<input id="file" type="file" hidden></label><input id="txt" aria-label="اكتب رسالة" placeholder="اكتب رسالة" autocomplete="off"><button aria-label="إرسال">إرسال</button></form></main>
 </section>
 <script src="app.js"></script>
 </body></html>
