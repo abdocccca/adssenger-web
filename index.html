@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adssenger - تطبيق مراسلة مجاني | Adssenger Messenger Web</title>
+<meta name="description" content="Adssenger تطبيق مراسلة مجاني: شات، مجموعات، ستيكرز ورسائل صوتية. استخدمه من الويب بنفس حسابك وبنفس الرسائل.">
+<link rel="canonical" href="https://abdocccca.github.io/adssenger-web/">
+<meta property="og:title" content="Adssenger - Messenger">
+<meta property="og:description" content="Free messenger app with a web version synced live.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth">
+  <h1>Adssenger</h1>
+  <p class="tag">تطبيق مراسلة مجاني، نسخة الويب بتتزامن مع التطبيق</p>
+  <form id="loginForm">
+    <input id="u" placeholder="اسم المستخدم" autocomplete="username" required>
+    <input id="p" type="password" placeholder="كلمة السر" autocomplete="current-password" required>
+    <button>دخول</button>
+    <div id="err" class="err"></div>
+  </form>
+  <p class="small">مفيش حساب؟ سجّل من التطبيق. Adssenger - Messenger app, web version.</p>
+</section>
+<section id="app" hidden>
+  <aside><header><b id="me"></b><button id="out">خروج</button></header><ul id="chats"></ul></aside>
+  <main><header id="title">اختار محادثة</header><div id="msgs"></div>
+  <form id="sendForm" hidden><input id="txt" placeholder="اكتب رسالة" autocomplete="off"><button>إرسال</button></form></main>
+</section>
+<script src="app.js"></script>
+</body></html>
