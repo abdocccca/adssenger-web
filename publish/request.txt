@@ -1,3 +1,3 @@
-https://tmpfiles.org/dl/1796042762.15f6339d78b54448/weAXYDsn4HGE/app-release.apk
-62f422bdb2da073603bc945c3a9b0ff0e313faaa
-52
+https://tmpfiles.org/dl/1796042848.f1e5db49d7607255/wWAJYnheH5wt/app-release.apk
+67ac02ee787f3cd7366e180ed75e9f36017a058a
+53
